@@ -5,6 +5,7 @@ Due to GitHub App permissions, the workflow files couldn't be automatically comm
 ## Current Status
 
 The workflow files are currently staged but not committed. You can see them with:
+
 ```bash
 git status
 ```
@@ -12,11 +13,13 @@ git status
 ## To Add the Workflows
 
 1. **Check the staged files:**
+
    ```bash
    git status
    ```
 
-2. **Commit the workflow files:**
+1. **Commit the workflow files:**
+
    ```bash
    git commit -m "feat: add enhanced GitHub Actions workflows
 
@@ -29,7 +32,8 @@ git status
    - Coverage reporting and aggregation"
    ```
 
-3. **Push the changes:**
+1. **Push the changes:**
+
    ```bash
    git push origin terragon/implement-git-tag-semver-ci
    ```
@@ -37,6 +41,7 @@ git status
 ## What These Workflows Provide
 
 ### Enhanced CI/CD Pipeline (`.github/workflows/push.yml`)
+
 - **Multi-platform testing**: Ubuntu, Windows, macOS
 - **Multi-version Python**: 3.10, 3.11, 3.12
 - **Quality checks**: Ruff linting, formatting, MyPy type checking
@@ -45,6 +50,7 @@ git status
 - **Build verification**: Ensures packages can be built successfully
 
 ### Enhanced Release Pipeline (`.github/workflows/release.yml`)
+
 - **Release validation**: Tag format validation, comprehensive testing
 - **Multi-platform binary builds**: Standalone executables for Linux, macOS, Windows
 - **PyPI publishing**: Automated package publishing on git tags
@@ -56,10 +62,12 @@ git status
 Once the workflows are committed:
 
 1. **For regular development:**
+
    - Push to `main` branch triggers full CI/CD pipeline
    - Pull requests trigger testing and quality checks
 
-2. **For releases:**
+1. **For releases:**
+
    - Create and push a git tag: `git tag v1.0.0 && git push origin v1.0.0`
    - Workflows automatically test, build, and release to PyPI
    - GitHub release is created with binaries and changelog
@@ -69,6 +77,7 @@ Once the workflows are committed:
 If you prefer to set up workflows manually, here are the file contents:
 
 ### `.github/workflows/push.yml`
+
 ```yaml
 name: Build & Test
 
@@ -254,7 +263,8 @@ jobs:
 ```
 
 ### `.github/workflows/release.yml`
-```yaml
+
+````yaml
 name: Release
 
 on:
@@ -515,10 +525,10 @@ jobs:
           prerelease: ${{ contains(github.ref, 'alpha') || contains(github.ref, 'beta') || contains(github.ref, 'rc') }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
+````
 
 ## Next Steps
 
 1. Add the workflow files using one of the methods above
-2. Test the workflows by creating a pull request
-3. Create your first release with: `git tag v1.0.0 && git push origin v1.0.0`
+1. Test the workflows by creating a pull request
+1. Create your first release with: `git tag v1.0.0 && git push origin v1.0.0`

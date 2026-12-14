@@ -14,13 +14,13 @@ nav_order: 1
 
 Every OS stores application data differently:
 
-| Category | Linux | macOS | Windows |
-|---|---|---|---|
-| Cache | `~/.cache/twat` | `~/Library/Caches/twat` | `%LOCALAPPDATA%\twat\Cache` |
-| Config | `~/.config/twat` | `~/Library/Preferences/twat` | `%APPDATA%\twat` |
-| Data | `~/.local/share/twat` | `~/Library/Application Support/twat` | `%APPDATA%\twat` |
-| Temp | runtime dir | `$TMPDIR/twat` | `%TEMP%\twat` |
-| Logs | `~/.local/state/twat/logs` | `~/Library/Logs/twat` | `%APPDATA%\twat\Logs` |
+| Category | Linux                      | macOS                                | Windows                     |
+| -------- | -------------------------- | ------------------------------------ | --------------------------- |
+| Cache    | `~/.cache/twat`            | `~/Library/Caches/twat`              | `%LOCALAPPDATA%\twat\Cache` |
+| Config   | `~/.config/twat`           | `~/Library/Preferences/twat`         | `%APPDATA%\twat`            |
+| Data     | `~/.local/share/twat`      | `~/Library/Application Support/twat` | `%APPDATA%\twat`            |
+| Temp     | runtime dir                | `$TMPDIR/twat`                       | `%TEMP%\twat`               |
+| Logs     | `~/.local/state/twat/logs` | `~/Library/Logs/twat`                | `%APPDATA%\twat\Logs`       |
 
 Hard-coding any of these paths breaks cross-platform portability. `twat-os` makes every path available through a single call.
 

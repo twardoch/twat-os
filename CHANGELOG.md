@@ -8,9 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+
 - `PathConfig.expand_path` validator now runs `mode="before"` (Pydantic v2)
   so TOML string values like `"~/.cache/twat"` are fully expanded before being
-  stored as `Path` objects.  The `~` component is replaced separately from the
+  stored as `Path` objects. The `~` component is replaced separately from the
   rest of the path so that `Path.expanduser()` mocks work correctly in tests.
 - `GenAIConfig` now declares `base_dir` with a `platformdirs` default factory,
   allowing direct instantiation without explicit arguments.
@@ -23,13 +24,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   user config, preserving backward-compatible attribute access.
 
 ### Added
+
 - `docs/` directory with Jekyll-style documentation:
   `index.md` (overview + quick-start), `api.md` (full API reference),
   `usage.md` (recipes and CLI guide).
 
-
-
 ### Added - Git-Tag-Based Semversioning Implementation
+
 - **Complete git-tag-based semantic versioning system**
   - Automated version management from git tags
   - Support for pre-release versions (alpha, beta, rc)
@@ -71,6 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - In-code documentation improvements
 
 ### Enhanced
+
 - **GitHub Actions workflows**
   - Multi-OS testing matrix for better compatibility
   - Security scanning integration
@@ -90,6 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Multi-platform and multi-version testing
 
 ### Fixed
+
 - **Missing CLI implementation**
   - Implemented complete `__main__.py` module
   - Added Fire and Rich dependencies
@@ -108,6 +111,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Enhanced validation and edge case handling
 
 ### Infrastructure
+
 - **Automated release pipeline**
   - Git tag validation
   - Multi-platform binary builds
@@ -125,6 +129,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Code quality checks
 
 ### Previous Changes
+
 - Created `TODO.md`, `LOG.md`, and `CHANGELOG.md`
 - Corrected project description in `.cursor/rules/0project.mdc` to accurately describe `twat-os`
 - Simplified `cleanup.py` to use system `repomix` command

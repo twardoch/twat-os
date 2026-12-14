@@ -173,8 +173,8 @@ The project uses git tags for versioning following semantic versioning:
 ### Creating Releases
 
 1. **Ensure clean state**: All tests pass, no uncommitted changes
-2. **Create tag**: Use the release script or manual git commands
-3. **Push tag**: GitHub Actions will automatically build and release
+1. **Create tag**: Use the release script or manual git commands
+1. **Push tag**: GitHub Actions will automatically build and release
 
 ```bash
 # Using release script (recommended)
@@ -288,24 +288,24 @@ twat-os/
 ### Common Issues
 
 1. **Import errors**: Ensure package is installed in development mode
-2. **Test failures**: Check Python version compatibility
-3. **Build failures**: Verify all dependencies are installed
-4. **Permission errors**: Use virtual environment
+1. **Test failures**: Check Python version compatibility
+1. **Build failures**: Verify all dependencies are installed
+1. **Permission errors**: Use virtual environment
 
 ### Getting Help
 
 1. Check the documentation in `README.md`
-2. Review test examples in `tests/`
-3. Use the development scripts with `--help`
-4. Open an issue on GitHub
+1. Review test examples in `tests/`
+1. Use the development scripts with `--help`
+1. Open an issue on GitHub
 
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run all tests and checks
-5. Submit a pull request
+1. Create a feature branch
+1. Make your changes
+1. Run all tests and checks
+1. Submit a pull request
 
 ### Pull Request Checklist
 

@@ -10,42 +10,36 @@
 # Core package information used by PyPI and package managers.
 #------------------------------------------------------------------------------
 [project]
-name = "twat-os" # Package name on PyPI
-dynamic = ["version"] # Fields set dynamically at build time
+name = "twat-os"                                    # Package name on PyPI
+dynamic = ["version"]                               # Fields set dynamically at build time
 description = "Operating system utilities for twat" # Short description
-readme = "README.md" # Path to README file
-requires-python = ">=3.10" # Minimum Python version
-license = "MIT" # License type
+readme = "README.md"                                # Path to README file
+requires-python = ">=3.10"                          # Minimum Python version
+license = "MIT"                                     # License type
 
 # Keywords for PyPI search
-keywords = [
-    "os",
-    "system", 
-    "twat",
-    "utilities",
-    "operating-system",
-]
+keywords = ["os", "system", "twat", "utilities", "operating-system"]
 
 # PyPI classifiers for package categorization
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: Implementation :: PyPy",
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
 ]
 
 # Core dependencies
 dependencies = [
-    "fire>=0.6.0",      # CLI framework
-    "loguru>=0.7.2",    # Structured logging
-    "twat>=1.8.1",       # Core twat package
-    "pydantic>=2.0",    # Data validation and settings management
-    "platformdirs>=3.0.0", # Platform-specific user directories
-    "tomli>=2.0.0",     # TOML parsing
-    "rich>=13.0.0",     # Rich text and beautiful formatting
+  "fire>=0.6.0",         # CLI framework
+  "loguru>=0.7.2",       # Structured logging
+  "twat>=1.8.1",         # Core twat package
+  "pydantic>=2.0",       # Data validation and settings management
+  "platformdirs>=3.0.0", # Platform-specific user directories
+  "tomli>=2.0.0",        # TOML parsing
+  "rich>=13.0.0",        # Rich text and beautiful formatting
 ]
 
 #------------------------------------------------------------------------------
@@ -56,44 +50,44 @@ dependencies = [
 
 # Development tools
 dev = [
-    "hatch>=1.14.0",         # Build tool
-    "hatchling>=1.27.0",     # Build backend
-    "hatch-vcs>=0.4.0",      # Version control integration
-    "mypy>=1.15.0",          # Type checking
-    "pre-commit>=4.1.0",     # Pre-commit hooks
-    "pyupgrade>=3.19.1",     # Python syntax upgrader
-    "ruff>=0.9.7",           # Linting and formatting
-    "absolufy-imports>=0.3.1", # Absolute imports
-    "isort>=6.0.1",           # Import sorting
-    "typing-extensions>=4.0.0", # For Self type hint and other backports
-    "build>=1.0.0",          # Build tool
-    "twine>=5.0.0",          # Package upload
-    "bandit>=1.7.0",         # Security linting
-    "safety>=3.0.0",         # Dependency security
-    "requests>=2.31.0",      # HTTP requests (for scripts)
-    "gitpython>=3.1.0",      # Git operations (for scripts)
-    "semver>=3.0.0",         # Semantic versioning (for scripts)
-    "pyinstaller>=6.0.0",    # Binary building
+  "hatch>=1.14.0",            # Build tool
+  "hatchling>=1.27.0",        # Build backend
+  "hatch-vcs>=0.4.0",         # Version control integration
+  "mypy>=1.15.0",             # Type checking
+  "pre-commit>=4.1.0",        # Pre-commit hooks
+  "pyupgrade>=3.19.1",        # Python syntax upgrader
+  "ruff>=0.9.7",              # Linting and formatting
+  "absolufy-imports>=0.3.1",  # Absolute imports
+  "isort>=6.0.1",             # Import sorting
+  "typing-extensions>=4.0.0", # For Self type hint and other backports
+  "build>=1.0.0",             # Build tool
+  "twine>=5.0.0",             # Package upload
+  "bandit>=1.7.0",            # Security linting
+  "safety>=3.0.0",            # Dependency security
+  "requests>=2.31.0",         # HTTP requests (for scripts)
+  "gitpython>=3.1.0",         # Git operations (for scripts)
+  "semver>=3.0.0",            # Semantic versioning (for scripts)
+  "pyinstaller>=6.0.0",       # Binary building
 ]
 
 # Testing tools
 test = [
-    "pytest>=8.3.4",           # Testing framework
-    "pytest-cov>=6.0.0",       # Coverage reporting
-    "pytest-xdist>=3.6.1",     # Parallel testing
-    "pytest-benchmark[histogram]>=5.1.0",  # Benchmarking with histogram
-    "pytest-mock>=3.14.0",     # Mocking
-    "pytest-asyncio>=0.25.3",  # Async testing
-    "pytest-timeout>=2.3.1",   # Test timeouts
-    "coverage[toml]>=7.6.12"   # Coverage with TOML support
+  "pytest>=8.3.4",                      # Testing framework
+  "pytest-cov>=6.0.0",                  # Coverage reporting
+  "pytest-xdist>=3.6.1",                # Parallel testing
+  "pytest-benchmark[histogram]>=5.1.0", # Benchmarking with histogram
+  "pytest-mock>=3.14.0",                # Mocking
+  "pytest-asyncio>=0.25.3",             # Async testing
+  "pytest-timeout>=2.3.1",              # Test timeouts
+  "coverage[toml]>=7.6.12",             # Coverage with TOML support
 ]
 
 # Documentation tools
 docs = [
-    "sphinx>=7.2.6",
-    "sphinx-rtd-theme>=2.0.0",
-    "sphinx-autodoc-typehints>=2.0.0",
-    "myst-parser>=3.0.0", # Markdown support in Sphinx
+  "sphinx>=7.2.6",
+  "sphinx-rtd-theme>=2.0.0",
+  "sphinx-autodoc-typehints>=2.0.0",
+  "myst-parser>=3.0.0",              # Markdown support in Sphinx
 ]
 
 #------------------------------------------------------------------------------
@@ -128,10 +122,7 @@ Source = "https://github.com/twardoch/twat-os"
 #------------------------------------------------------------------------------
 [build-system]
 build-backend = "hatchling.build"
-requires = [
-    "hatchling>=1.27.0",
-    "hatch-vcs>=0.4.0"
-]
+requires = ["hatchling>=1.27.0", "hatch-vcs>=0.4.0"]
 
 #------------------------------------------------------------------------------
 # COVERAGE CONFIGURATION
@@ -142,11 +133,7 @@ twat_os = ["src/twat_os", "*/twat-os/src/twat_os"]
 tests = ["tests", "*/twat-os/tests"]
 
 [tool.coverage.report]
-exclude_lines = [
-    "no cov",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:"
-]
+exclude_lines = ["no cov", "if __name__ == .__main__.:", "if TYPE_CHECKING:"]
 
 [tool.coverage.run]
 source_pkgs = ["twat_os", "tests"]
@@ -163,10 +150,7 @@ version-file = "src/twat_os/__version__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/twat_os"]
-include = [
-    "src/twat_os/**/*.py",
-    "src/twat_os/py.typed"
-]
+include = ["src/twat_os/**/*.py", "src/twat_os/py.typed"]
 reproducible = true
 
 [tool.hatch.envs.default]
@@ -176,8 +160,14 @@ features = ["dev", "test"]
 test = "pytest {args:tests}"
 test-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/twat_os --cov=tests {args:tests}"
 type-check = "mypy src/twat_os tests"
-lint = ["ruff check src/twat_os tests", "ruff format --respect-gitignore src/twat_os tests"]
-fix = ["ruff check --fix --unsafe-fixes src/twat_os tests", "ruff format --respect-gitignore src/twat_os tests"]
+lint = [
+  "ruff check src/twat_os tests",
+  "ruff format --respect-gitignore src/twat_os tests",
+]
+fix = [
+  "ruff check --fix --unsafe-fixes src/twat_os tests",
+  "ruff format --respect-gitignore src/twat_os tests",
+]
 
 [[tool.hatch.envs.all.matrix]]
 python = ["3.10", "3.11", "3.12"]
@@ -250,58 +240,58 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = [
-    "A",
-    "ARG",
-    "B",
-    "C",
-    "DTZ",
-    "E",
-    "EM",
-    "F",
-    "FBT",
-    "I",
-    "ICN",
-    "ISC",
-    "N",
-    "PLC",
-    "PLE",
-    "PLR",
-    "PLW",
-    "Q",
-    "RUF",
-    "S",
-    "T",
-    "TID",
-    "UP",
-    "W",
-    "YTT",
+  "A",
+  "ARG",
+  "B",
+  "C",
+  "DTZ",
+  "E",
+  "EM",
+  "F",
+  "FBT",
+  "I",
+  "ICN",
+  "ISC",
+  "N",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "Q",
+  "RUF",
+  "S",
+  "T",
+  "TID",
+  "UP",
+  "W",
+  "YTT",
 ]
 ignore = [
-    "ARG001",
-    "ARG002",
-    "ARG004",
-    "ARG005",
-    "B904",
-    "C901",
-    "DTZ005",
-    "E501",
-    "F401",
-    "F811",
-    "FBT001",
-    "FBT002",
-    "FBT003",
-    "I001",
-    "ISC001",
-    "N803",
-    "PLR0911",
-    "PLR0912",
-    "PLR0913",
-    "PLR0915",
-    "PLR2004",
-    "S311",
-    "S603",
-    "S607",
-    "T201",
+  "ARG001",
+  "ARG002",
+  "ARG004",
+  "ARG005",
+  "B904",
+  "C901",
+  "DTZ005",
+  "E501",
+  "F401",
+  "F811",
+  "FBT001",
+  "FBT002",
+  "FBT003",
+  "I001",
+  "ISC001",
+  "N803",
+  "PLR0911",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915",
+  "PLR2004",
+  "S311",
+  "S603",
+  "S607",
+  "T201",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -311,28 +301,25 @@ ignore = [
 addopts = "-v --durations=10 -p no:briefcase"
 asyncio_mode = "auto"
 console_output_style = "progress"
-filterwarnings = [
-    "ignore::DeprecationWarning",
-    "ignore::UserWarning"
-]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 log_cli = true
 log_cli_level = "INFO"
 markers = [
-    "benchmark: marks tests as benchmarks (select with '-m benchmark')",
-    "unit: mark a test as a unit test",
-    "integration: mark a test as an integration test",
-    "slow: marks tests as slow (select with '-m slow')",
-    "online: marks tests that require internet access",
-    "requires_api_key: marks tests that require API keys",
+  "benchmark: marks tests as benchmarks (select with '-m benchmark')",
+  "unit: mark a test as a unit test",
+  "integration: mark a test as an integration test",
+  "slow: marks tests as slow (select with '-m slow')",
+  "online: marks tests that require internet access",
+  "requires_api_key: marks tests that require API keys",
 ]
 norecursedirs = [
-    ".*",
-    "build",
-    "dist",
-    "venv",
-    "__pycache__",
-    "*.egg-info",
-    "_private"
+  ".*",
+  "build",
+  "dist",
+  "venv",
+  "__pycache__",
+  "*.egg-info",
+  "_private",
 ]
 python_classes = ["Test*"]
 python_files = ["test_*.py"]
@@ -346,12 +333,12 @@ histogram = true
 storage = "file"
 save-data = true
 compare = [
-    "min",    # Minimum time
-    "max",    # Maximum time
-    "mean",   # Mean time
-    "stddev", # Standard deviation
-    "median", # Median time
-    "iqr",    # Inter-quartile range
-    "ops",    # Operations per second
-    "rounds"  # Number of rounds
+  "min",    # Minimum time
+  "max",    # Maximum time
+  "mean",   # Mean time
+  "stddev", # Standard deviation
+  "median", # Median time
+  "iqr",    # Inter-quartile range
+  "ops",    # Operations per second
+  "rounds", # Number of rounds
 ]

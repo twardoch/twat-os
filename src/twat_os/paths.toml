@@ -34,4 +34,4 @@ output_dir = "${HOME}/Pictures/twat_genai"
 # Base directory for log files
 base_dir = "~/.local/state/twat/logs"
 # Directory for package-specific logs
-package_dir = "~/.local/state/twat/logs/{package_name}" 
+package_dir = "~/.local/state/twat/logs/{package_name}"
