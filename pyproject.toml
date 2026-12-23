@@ -43,6 +43,9 @@ dependencies = [
 #------------------------------------------------------------------------------
 [project.optional-dependencies]
 
+# All runtime extras
+all = ["twat>=1.8.1"]
+
 # Development tools
 dev = [
   "hatch>=1.14.0",            # Build tool
@@ -58,10 +61,6 @@ dev = [
   "twine>=5.0.0",             # Package upload
   "bandit>=1.7.0",            # Security linting
   "safety>=3.0.0",            # Dependency security
-  "requests>=2.31.0",         # HTTP requests (for scripts)
-  "gitpython>=3.1.0",         # Git operations (for scripts)
-  "semver>=3.0.0",            # Semantic versioning (for scripts)
-  "pyinstaller>=6.0.0",       # Binary building
 ]
 
 # Testing tools
