@@ -80,7 +80,7 @@ class TestCacheConfig:
     def test_default_cache_dir(self, mock_platformdirs: None) -> None:
         """Test default cache directory creation."""
         config = CacheConfig(create_if_missing=False)
-        assert "cache/twat" in str(config.base_dir)
+        assert "cache/twat" in config.base_dir.as_posix()
 
     def test_custom_cache_dir(self, temp_dir: Path) -> None:
         """Test custom cache directory."""
@@ -95,7 +95,7 @@ class TestConfigDirConfig:
     def test_default_config_dir(self, mock_platformdirs: None) -> None:
         """Test default config directory creation."""
         config = ConfigDirConfig(create_if_missing=False)
-        assert "config/twat" in str(config.base_dir)
+        assert "config/twat" in config.base_dir.as_posix()
 
     def test_custom_config_dir(self, temp_dir: Path) -> None:
         """Test custom config directory."""
@@ -110,7 +110,7 @@ class TestDataDirConfig:
     def test_default_data_dir(self, mock_platformdirs: None) -> None:
         """Test default data directory creation."""
         config = DataDirConfig(create_if_missing=False)
-        assert "data/twat" in str(config.base_dir)
+        assert "data/twat" in config.base_dir.as_posix()
 
     def test_custom_data_dir(self, temp_dir: Path) -> None:
         """Test custom data directory."""
@@ -125,7 +125,7 @@ class TestTempDirConfig:
     def test_default_temp_dir(self, mock_platformdirs: None) -> None:
         """Test default temp directory creation."""
         config = TempDirConfig(create_if_missing=False)
-        assert "runtime/twat" in str(config.base_dir)
+        assert "runtime/twat" in config.base_dir.as_posix()
 
     def test_custom_temp_dir(self, temp_dir: Path) -> None:
         """Test custom temp directory."""
@@ -140,10 +140,10 @@ class TestGenAIConfig:
     def test_default_genai_dirs(self, mock_platformdirs: None) -> None:
         """Test default GenAI directory creation."""
         config = GenAIConfig(create_if_missing=False)
-        assert "data/twat" in str(config.base_dir)
-        assert "genai/loras" in str(config.lora_dir)
-        assert "genai/models" in str(config.model_dir)
-        assert "Pictures/twat_genai" in str(config.output_dir)
+        assert "data/twat" in config.base_dir.as_posix()
+        assert "genai/loras" in config.lora_dir.as_posix()
+        assert "genai/models" in config.model_dir.as_posix()
+        assert "Pictures/twat_genai" in config.output_dir.as_posix()
 
     def test_custom_genai_dirs(self, temp_dir: Path) -> None:
         """Test custom GenAI directories."""
@@ -184,7 +184,7 @@ class TestLogConfig:
     def test_default_log_dir(self, mock_platformdirs: None) -> None:
         """Test default log directory creation."""
         config = LogConfig(create_if_missing=False)
-        assert "state/twat/logs" in str(config.base_dir)
+        assert "state/twat/logs" in config.base_dir.as_posix()
 
     def test_custom_log_dir(self, temp_dir: Path) -> None:
         """Test custom log directory."""

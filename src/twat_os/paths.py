@@ -53,7 +53,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 # Load default paths from TOML
 PATHS_TOML = Path(__file__).parent / "paths.toml"
-DEFAULT_PATHS = tomllib.loads(PATHS_TOML.read_text())
+DEFAULT_PATHS = tomllib.loads(PATHS_TOML.read_text(encoding="utf-8"))
 
 
 class PathConfig(BaseModel):
@@ -171,7 +171,7 @@ class PathManager:
             if not config_path.exists():
                 msg = f"Config file not found: {config_file}"
                 raise FileNotFoundError(msg)
-            self._user_config: dict | None = tomllib.loads(config_path.read_text())
+            self._user_config: dict | None = tomllib.loads(config_path.read_text(encoding="utf-8"))
         else:
             self._user_config = None
 

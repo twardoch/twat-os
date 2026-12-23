@@ -44,38 +44,38 @@ class TestPathManager:
         """Test cache configuration setup."""
         manager = PathManager(create_dirs=False)
         assert hasattr(manager, "cache")
-        assert "cache/twat" in str(manager.cache.base_dir)
+        assert "cache/twat" in manager.cache.base_dir.as_posix()
 
     def test_config_dir_configuration(self, mock_platformdirs: None) -> None:
         """Test config directory configuration setup."""
         manager = PathManager(create_dirs=False)
         assert hasattr(manager, "config_dir")
-        assert "config/twat" in str(manager.config_dir.base_dir)
+        assert "config/twat" in manager.config_dir.base_dir.as_posix()
 
     def test_data_configuration(self, mock_platformdirs: None) -> None:
         """Test data configuration setup."""
         manager = PathManager(create_dirs=False)
         assert hasattr(manager, "data")
-        assert "data/twat" in str(manager.data.base_dir)
+        assert "data/twat" in manager.data.base_dir.as_posix()
 
     def test_temp_configuration(self, mock_platformdirs: None) -> None:
         """Test temp configuration setup."""
         manager = PathManager(create_dirs=False)
         assert hasattr(manager, "temp")
-        assert "runtime/twat" in str(manager.temp.base_dir)
+        assert "runtime/twat" in manager.temp.base_dir.as_posix()
 
     def test_genai_configuration(self, mock_platformdirs: None) -> None:
         """Test GenAI configuration setup."""
         manager = PathManager(create_dirs=False)
         assert hasattr(manager, "genai")
-        assert "genai/loras" in str(manager.genai.lora_dir)
-        assert "genai/models" in str(manager.genai.model_dir)
+        assert "genai/loras" in manager.genai.lora_dir.as_posix()
+        assert "genai/models" in manager.genai.model_dir.as_posix()
 
     def test_logs_configuration(self, mock_platformdirs: None) -> None:
         """Test logs configuration setup."""
         manager = PathManager(create_dirs=False)
         assert hasattr(manager, "logs")
-        assert "state/twat/logs" in str(manager.logs.base_dir)
+        assert "state/twat/logs" in manager.logs.base_dir.as_posix()
 
     def test_package_specific_paths(self, mock_platformdirs: None) -> None:
         """Test package-specific path generation."""
@@ -96,7 +96,7 @@ class TestPathManager:
         manager = PathManager(create_dirs=False)
         cache_path = manager.get_path("cache", "base_dir")
         assert isinstance(cache_path, Path)
-        assert "cache/twat" in str(cache_path)
+        assert "cache/twat" in cache_path.as_posix()
 
     def test_get_path_with_package_dir(self, mock_platformdirs: None) -> None:
         """Test get_path method with package directory."""
@@ -133,8 +133,8 @@ class TestPathManager:
         assert isinstance(lora_path, Path)
         assert isinstance(model_path, Path)
         assert isinstance(output_path, Path)
-        assert "genai/loras" in str(lora_path)
-        assert "genai/models" in str(model_path)
+        assert "genai/loras" in lora_path.as_posix()
+        assert "genai/models" in model_path.as_posix()
 
     def test_repr_without_package_name(self, mock_platformdirs: None) -> None:
         """Test __repr__ method without package name."""
