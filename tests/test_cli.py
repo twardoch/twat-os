@@ -1,10 +1,15 @@
 # this_file: tests/test_cli.py
-"""CLI tests for twat-os Fire entry points."""
+"""CLI tests for twat-os entry points."""
 
 from __future__ import annotations
 
 import subprocess
 import sys
+from pathlib import Path
+
+import pytest
+
+from twat_os.__main__ import cmd_paths
 
 
 def _run(*args: str) -> subprocess.CompletedProcess:
@@ -16,13 +21,11 @@ def _run(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-def test_help_exits_zero():
-    """twat-os --help should exit 0 and print help text."""
-    result = _run("--help")
+@pytest.mark.parametrize("command", [(), ("paths",), ("info",), ("clipboard",), ("open",), ("version",)])
+def test_help_exits_zero(command: tuple[str, ...]) -> None:
+    result = _run(*command, "--help")
     assert result.returncode == 0, result.stderr
-    help_text = result.stdout + result.stderr
-    assert help_text, "Expected help text on stdout or stderr"
-    assert "twat-os" in help_text or "COMMAND" in help_text
+    assert "twat-os" in result.stdout
 
 
 def test_version_subcommand():
@@ -35,39 +38,24 @@ def test_version_subcommand():
     assert len(parts) >= 2, f"Unexpected version format: {out!r}"
 
 
-def test_paths_help():
-    """twat-os paths --help should exit 0."""
-    result = _run("paths", "--help")
-    assert result.returncode == 0, result.stderr
+@pytest.mark.parametrize("config", ["2024_01", "paths.toml"])
+def test_paths_script_preserves_text_and_disables_creation(
+    config: str,
+    tmp_path: Path,
+    sample_config_content: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    Path(config).write_text(sample_config_content.replace("/tmp/", "local/"))
+    monkeypatch.setattr(sys, "argv", ["twat-os-paths", "--config", config, "--create=false"])
+    cmd_paths()
+    assert "test_cache" in capsys.readouterr().out
+    assert not Path("local").exists()
 
 
-def test_info_help():
-    """twat-os info --help should exit 0."""
-    result = _run("info", "--help")
-    assert result.returncode == 0, result.stderr
-
-
-def test_clipboard_help():
-    """twat-os clipboard --help should exit 0."""
-    result = _run("clipboard", "--help")
-    assert result.returncode == 0, result.stderr
-
-
-def test_open_help():
-    """twat-os open --help should exit 0."""
-    result = _run("open", "--help")
-    assert result.returncode == 0, result.stderr
-
-
-def test_paths_basic():
-    """twat-os paths should return path data."""
-    result = _run("paths", "--create=False")
+@pytest.mark.parametrize("args", [("paths", "--create=False"), ("info",)])
+def test_path_output(args: tuple[str, ...]) -> None:
+    result = _run(*args)
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip(), "Expected path output"
-
-
-def test_info_basic():
-    """twat-os info should return summary dict."""
-    result = _run("info")
-    assert result.returncode == 0, result.stderr
-    assert result.stdout.strip(), "Expected info output"

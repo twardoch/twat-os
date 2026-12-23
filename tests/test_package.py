@@ -1,6 +1,9 @@
 # this_file: tests/test_package.py
 """Test suite for twat_os."""
 
+import sys
+from unittest.mock import patch
+
 import pytest
 
 import twat_os
@@ -17,16 +20,13 @@ def test_public_exports_import() -> None:
         assert getattr(twat_os, name) is not None
 
 
-def test_main_delegates_to_cli(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The plugin-level main delegates to the real Fire CLI."""
-    called = False
-
-    def fake_cli_main() -> None:
-        nonlocal called
-        called = True
-
-    monkeypatch.setattr("twat_os.__main__.main", fake_cli_main)
-
-    twat_os.main()
-
-    assert called
+@pytest.mark.parametrize("option", ["--unknown", "-p=demo", "--create=yes", "--help"])
+def test_main_checks_options_before_dispatch(option: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "argv", ["twat.os", "paths", "--config", "paths.toml", option])
+    with patch("twat_os.paths.PathManager", side_effect=AssertionError("paths ran")):
+        if option == "--help":
+            twat_os.main()
+        else:
+            with pytest.raises(SystemExit) as exc:
+                twat_os.main()
+            assert exc.value.code == 2

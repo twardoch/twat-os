@@ -1,9 +1,9 @@
 # this_file: src/twat_os/__main__.py
-"""Fire CLI entry point for twat-os."""
+"""CLI entry points for twat-os."""
 
 from __future__ import annotations
 
-import fire
+from twat.common.cli import run_cli
 
 
 def _version() -> str:
@@ -128,33 +128,27 @@ COMMANDS: dict[str, object] = {
 
 
 def main() -> None:
-    """twat-os: OS-aware path management and utilities."""
-    fire.Fire(COMMANDS, name="twat-os")
+    run_cli(COMMANDS, name="twat-os")
 
 
 def cmd_version() -> None:
-    """twat-os version."""
-    fire.Fire(_version, name="twat-os-version")
+    run_cli(_version, name="twat-os-version")
 
 
 def cmd_paths() -> None:
-    """Show all configured OS paths."""
-    fire.Fire(_paths, name="twat-os-paths")
+    run_cli(_paths, name="twat-os-paths")
 
 
 def cmd_clipboard() -> None:
-    """Read text from the system clipboard."""
-    fire.Fire(_clipboard, name="twat-os-clipboard")
+    run_cli(_clipboard, name="twat-os-clipboard")
 
 
 def cmd_open() -> None:
-    """Open a path with the system default application."""
-    fire.Fire(_open, name="twat-os-open")
+    run_cli(_open, name="twat-os-open")
 
 
 def cmd_info() -> None:
-    """Show twat-os path manager summary information."""
-    fire.Fire(_info, name="twat-os-info")
+    run_cli(_info, name="twat-os-info")
 
 
 if __name__ == "__main__":

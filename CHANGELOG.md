@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Python 3.12 or newer is required.
 - TOML is parsed with the standard library `tomllib`.
+- All CLI entry points use the `twat>=3.0.0` launcher. Numeric-looking paths and
+  package names stay text. Use full option names and `true` or `false` for boolean
+  values. Unknown, abbreviated or repeated options fail before execution.
+  `--help` prints to stdout without running the command.
 
 ### Removed
 

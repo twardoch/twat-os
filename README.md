@@ -110,13 +110,17 @@ twat os paths --package my_plugin
 
 ```bash
 twat-os version                       # print the installed version
-twat-os paths --package my_plugin     # resolved paths (--config FILE, --create False)
+twat-os paths --package my_plugin --create=false  # show paths without creating directories
+twat-os-paths --config paths.toml --create=false  # use a custom configuration
 twat-os info --package my_plugin      # how many category directories exist
 twat-os clipboard                     # print the clipboard text
 twat-os open ~/.cache/twat            # open with the default application
 python -m twat_os --help
 twat os --help
 ```
+
+Use full option names such as `--package`. One-letter shortcuts such as `-p` are gone.
+Use `--create=true` or `--create=false` (case-insensitive). Help never runs the command.
 
 ______________________________________________________________________
 

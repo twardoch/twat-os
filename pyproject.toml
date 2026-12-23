@@ -31,8 +31,7 @@ classifiers = [
 
 # Core dependencies
 dependencies = [
-  "fire>=0.6.0",         # CLI framework
-  "twat>=1.8.1",         # Core twat package
+  "twat>=3.0.0",         # Shared CLI launcher
   "pydantic>=2.0",       # Data validation and settings management
   "platformdirs>=3.0.0", # Platform-specific user directories
 ]
@@ -44,7 +43,7 @@ dependencies = [
 [project.optional-dependencies]
 
 # All runtime extras
-all = ["twat>=1.8.1"]
+all = []
 
 # Development tools
 dev = [
