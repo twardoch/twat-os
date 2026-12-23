@@ -1,3 +1,4 @@
+# this_file: tests/unit/test_path_manager.py
 """Unit tests for PathManager class."""
 
 import os
@@ -107,7 +108,7 @@ class TestPathManager:
     def test_get_path_with_none_package_dir(self, mock_platformdirs: None) -> None:
         """Test get_path method with None package directory."""
         manager = PathManager(create_dirs=False)
-        with pytest.raises(ValueError, match="Path for 'cache.package_dir' is None"):
+        with pytest.raises(ValueError, match=r"Path for 'cache\.package_dir' is None"):
             manager.get_path("cache", "package_dir")
 
     def test_get_path_with_invalid_category(self, mock_platformdirs: None) -> None:

@@ -1,3 +1,4 @@
+# this_file: tests/test_package.py
 """Test suite for twat_os."""
 
 import pytest

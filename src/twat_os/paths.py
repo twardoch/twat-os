@@ -1,4 +1,5 @@
 #!/usr/bin/env -S uv run
+# this_file: src/twat_os/paths.py
 # /// script
 # dependencies = ["pydantic", "platformdirs"]
 # ///
@@ -43,19 +44,16 @@ Directories are created automatically when ``create_dirs=True`` (the default).
 from __future__ import annotations
 
 import os
+import tomllib
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import Self
 
 import platformdirs
-import tomli
 from pydantic import BaseModel, Field, field_validator, model_validator
-
-if TYPE_CHECKING:
-    from typing_extensions import Self
 
 # Load default paths from TOML
 PATHS_TOML = Path(__file__).parent / "paths.toml"
-DEFAULT_PATHS = tomli.loads(PATHS_TOML.read_text())
+DEFAULT_PATHS = tomllib.loads(PATHS_TOML.read_text())
 
 
 class PathConfig(BaseModel):
@@ -173,7 +171,7 @@ class PathManager:
             if not config_path.exists():
                 msg = f"Config file not found: {config_file}"
                 raise FileNotFoundError(msg)
-            self._user_config: dict | None = tomli.loads(config_path.read_text())
+            self._user_config: dict | None = tomllib.loads(config_path.read_text())
         else:
             self._user_config = None
 

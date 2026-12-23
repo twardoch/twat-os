@@ -12,7 +12,7 @@ If you're building tools, plugins, or any software that integrates with or exten
 - **Automatic Directory Creation**: Directories are created automatically when paths are requested, simplifying file operations.
 - **GenAI Path Management**: Includes pre-defined configurations for common Generative AI related paths (models, LoRAs, outputs).
 - **`twat` Plugin**: Seamlessly integrates as an `os` plugin within the broader "twat" framework.
-- **Modern Python**: Developed with Python 3.10+, type hints, and standard tooling.
+- **Modern Python**: Developed with Python 3.12+, type hints, and standard tooling.
 
 ## Who is this for?
 
@@ -31,7 +31,7 @@ If you're building tools, plugins, or any software that integrates with or exten
 
 ## Installation
 
-`twat-os` requires Python 3.10 or later. You can install it using pip:
+`twat-os` requires Python 3.12 or later. You can install it using pip:
 
 ```bash
 pip install twat-os
@@ -109,7 +109,11 @@ twat os paths --package my_plugin
 `twat-os` defines a command-line tool named `twat-os`, and the same CLI is used by the host plugin dispatcher:
 
 ```bash
-twat-os --help
+twat-os version                       # print the installed version
+twat-os paths --package my_plugin     # resolved paths (--config FILE, --create False)
+twat-os info --package my_plugin      # how many category directories exist
+twat-os clipboard                     # print the clipboard text
+twat-os open ~/.cache/twat            # open with the default application
 python -m twat_os --help
 twat os --help
 ```
@@ -299,9 +303,9 @@ All commands below are run from within the Hatch-activated shell (i.e., after ru
 
 ### Coding Standards
 
-- **Python Version:** Code should be compatible with Python 3.10 and newer (as specified in `pyproject.toml`).
+- **Python Version:** Code should be compatible with Python 3.12 and newer (as specified in `pyproject.toml`).
 - **Type Hinting:** All new code should include comprehensive type hints. `Mypy` is used to enforce this.
-- **Code Style:** Follow the `Ruff` formatting guidelines (which are largely PEP 8 compliant, with a line length of 88 characters, configured in `pyproject.toml`). Running `hatch run fix` or `hatch run lint:fmt` will format your code correctly.
+- **Code Style:** Follow the `Ruff` formatting guidelines (which are largely PEP 8 compliant, with a line length of 120 characters, configured in `pyproject.toml`). Running `hatch run fix` or `hatch run lint:fmt` will format your code correctly.
 - **Imports:** Imports should be organized according to `isort` rules (handled by `Ruff`). Relative imports within the `src/twat_os` package are banned; use absolute imports (e.g., `from twat_os.paths import ...`).
 
 ### Contributing

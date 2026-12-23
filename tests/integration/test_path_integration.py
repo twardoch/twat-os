@@ -1,3 +1,4 @@
+# this_file: tests/integration/test_path_integration.py
 """Integration tests for path management functionality."""
 
 import os

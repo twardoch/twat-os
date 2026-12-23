@@ -71,6 +71,7 @@ def _clipboard() -> str:
 
 def _open(path: str) -> str:
     """Open PATH with the system default application."""
+    import os
     import subprocess
     import sys
     from pathlib import Path
@@ -81,7 +82,7 @@ def _open(path: str) -> str:
     elif sys.platform.startswith("linux"):
         subprocess.run(["xdg-open", str(resolved)], check=True)
     elif sys.platform == "win32":
-        subprocess.run(["start", str(resolved)], shell=True, check=True)
+        os.startfile(resolved)  # noqa: S606 - opening with the default app is the point
     return str(resolved)
 
 

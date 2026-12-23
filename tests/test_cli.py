@@ -10,6 +10,7 @@ import sys
 def _run(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         [sys.executable, "-m", "twat_os", *args],
+        check=False,
         capture_output=True,
         text=True,
     )

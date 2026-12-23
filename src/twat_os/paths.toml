@@ -1,3 +1,4 @@
+# this_file: src/twat_os/paths.toml
 [cache]
 # Base directory for all cache operations
 base_dir = "~/.cache/twat"

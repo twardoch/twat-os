@@ -1,9 +1,10 @@
+# this_file: tests/test_config_loading.py
 """Tests for configuration loading and validation."""
 
 from pathlib import Path
 
 import pytest
-import tomli
+import tomllib
 
 from twat_os.paths import DEFAULT_PATHS, PATHS_TOML, PathManager
 
@@ -29,13 +30,13 @@ class TestConfigLoading:
     def test_paths_toml_valid_format(self) -> None:
         """Test that paths.toml is valid TOML format."""
         content = PATHS_TOML.read_text()
-        parsed = tomli.loads(content)
+        parsed = tomllib.loads(content)
         assert isinstance(parsed, dict)
 
     def test_paths_toml_required_sections(self) -> None:
         """Test that paths.toml contains required sections."""
         content = PATHS_TOML.read_text()
-        parsed = tomli.loads(content)
+        parsed = tomllib.loads(content)
 
         required_sections = ["cache", "config", "data", "temp", "genai", "logs"]
         for section in required_sections:
@@ -44,7 +45,7 @@ class TestConfigLoading:
     def test_paths_toml_required_keys(self) -> None:
         """Test that paths.toml sections contain required keys."""
         content = PATHS_TOML.read_text()
-        parsed = tomli.loads(content)
+        parsed = tomllib.loads(content)
 
         # Standard sections should have base_dir and package_dir
         standard_sections = ["cache", "config", "data", "temp", "logs"]
@@ -133,7 +134,7 @@ package_dir = "{temp_dir}/partial_cache/{{package_name}}"
         config_file = temp_dir / "invalid.toml"
         config_file.write_text("invalid toml content [[[")
 
-        with pytest.raises(tomli.TOMLDecodeError):
+        with pytest.raises(tomllib.TOMLDecodeError):
             PathManager(config_file=config_file)
 
     def test_missing_required_section(self, temp_dir: Path) -> None:

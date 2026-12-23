@@ -1,3 +1,4 @@
+# this_file: src/twat_os/__init__.py
 """twat-os: OS-aware path management for the twat ecosystem."""
 
 from __future__ import annotations
