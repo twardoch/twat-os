@@ -14,13 +14,22 @@ from twat_os.paths import PathManager
 class TestCrossPlatform:
     """Test cross-platform compatibility."""
 
+    def test_package_paths_without_home(self, temp_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Windows resolves the home directory from USERPROFILE without HOME."""
+        monkeypatch.delenv("HOME", raising=False)
+        monkeypatch.setenv("USERPROFILE", str(temp_dir))
+
+        manager = PathManager.for_package("demo", create_dirs=False)
+
+        assert manager.temp.package_dir == Path.home() / "tmp" / "twat" / "demo"
+
     @pytest.mark.skipif(sys.platform != "win32", reason="Windows-specific test")
     def test_windows_path_handling(self, temp_dir: Path) -> None:
         """Test Windows-specific path handling."""
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}\\\\windows_cache"
-package_dir = "{temp_dir}\\\\windows_cache\\\\{{package_name}}"
+base_dir = '{temp_dir}\\windows_cache'
+package_dir = '{temp_dir}\\windows_cache\\{{package_name}}'
 """
         config_file = temp_dir / "windows.toml"
         config_file.write_text(config_content)
@@ -54,14 +63,14 @@ package_dir = "{temp_dir}/unix_cache/{{package_name}}"
         """Test path separator normalization across platforms."""
         # Use mixed separators to test normalization
         if sys.platform == "win32":
-            mixed_path = f"{temp_dir}\\\\mixed/path\\\\test"
+            mixed_path = f"{temp_dir}\\mixed/path\\test"
         else:
-            mixed_path = f"{temp_dir}/mixed\\\\path/test"
+            mixed_path = f"{temp_dir}/mixed\\path/test"
 
         config_content = f"""
 [cache]
-base_dir = "{mixed_path}"
-package_dir = "{mixed_path}/{{package_name}}"
+base_dir = '{mixed_path}'
+package_dir = '{mixed_path}/{{package_name}}'
 """
         config_file = temp_dir / "mixed.toml"
         config_file.write_text(config_content)
@@ -117,8 +126,8 @@ package_dir = "${{{test_env_var}}}/cache/{{package_name}}"
         # Test with different cases
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/CaSeTeSt"
-package_dir = "{temp_dir}/CaSeTeStNeW/{{package_name}}"
+base_dir = '{temp_dir}/CaSeTeSt'
+package_dir = '{temp_dir}/CaSeTeStNeW/{{package_name}}'
 """
         config_file = temp_dir / "case.toml"
         config_file.write_text(config_content)
@@ -138,8 +147,8 @@ package_dir = "{temp_dir}/CaSeTeStNeW/{{package_name}}"
 
         config_content = f"""
 [cache]
-base_dir = "{long_path}"
-package_dir = "{long_path}/{{package_name}}"
+base_dir = '{long_path}'
+package_dir = '{long_path}/{{package_name}}'
 """
         config_file = temp_dir / "long.toml"
         config_file.write_text(config_content)
@@ -161,8 +170,8 @@ package_dir = "{long_path}/{{package_name}}"
 
         config_content = f"""
 [cache]
-base_dir = "{special_path}"
-package_dir = "{special_path}/{{package_name}}"
+base_dir = '{special_path}'
+package_dir = '{special_path}/{{package_name}}'
 """
         config_file = temp_dir / "special.toml"
         config_file.write_text(config_content)
@@ -182,8 +191,8 @@ package_dir = "{special_path}/{{package_name}}"
 
         config_content = f"""
 [cache]
-base_dir = "{perm_dir}"
-package_dir = "{perm_dir}/{{package_name}}"
+base_dir = '{perm_dir}'
+package_dir = '{perm_dir}/{{package_name}}'
 """
         config_file = temp_dir / "perm.toml"
         config_file.write_text(config_content)
@@ -241,8 +250,8 @@ package_dir = "{symlink_dir}/{{package_name}}"
 
         config_content = f"""
 [cache]
-base_dir = "{unc_path}"
-package_dir = "{unc_path}/{{package_name}}"
+base_dir = '{unc_path}'
+package_dir = '{unc_path}/{{package_name}}'
 """
         config_file = temp_dir / "network.toml"
         config_file.write_text(config_content)
@@ -266,8 +275,8 @@ package_dir = "{unc_path}/{{package_name}}"
 
         config_content = f"""
 [cache]
-base_dir = "{drive_path}"
-package_dir = "{drive_path}\\{{package_name}}"
+base_dir = '{drive_path}'
+package_dir = '{drive_path}\\{{package_name}}'
 """
         config_file = temp_dir / "drive.toml"
         config_file.write_text(config_content)

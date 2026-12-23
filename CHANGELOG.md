@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `PathManager.for_package` now works on Windows when `USERPROFILE` is set and `HOME` is absent.
 - `PathConfig.expand_path` validator now runs `mode="before"` (Pydantic v2)
   so TOML string values like `"~/.cache/twat"` are fully expanded before being
   stored as `Path` objects. The `~` component is replaced separately from the
