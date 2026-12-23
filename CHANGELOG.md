@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-23
+
 ### Fixed
 
 - Configuration files are read as UTF-8. On Windows, non-ASCII paths in them were garbled.
