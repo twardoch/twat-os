@@ -187,8 +187,8 @@ package_dir = "~/test_cache/{package_name}"
         """Test directory creation when enabled."""
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/test_cache"
-package_dir = "{temp_dir}/test_cache/{{package_name}}"
+base_dir = '{temp_dir}/test_cache'
+package_dir = '{temp_dir}/test_cache/{{package_name}}'
 """
         config_file = temp_dir / "creation_config.toml"
         config_file.write_text(config_content)
@@ -202,8 +202,8 @@ package_dir = "{temp_dir}/test_cache/{{package_name}}"
         """Test directory creation when disabled."""
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/test_cache_no_create"
-package_dir = "{temp_dir}/test_cache_no_create/{{package_name}}"
+base_dir = '{temp_dir}/test_cache_no_create'
+package_dir = '{temp_dir}/test_cache_no_create/{{package_name}}'
 """
         config_file = temp_dir / "no_creation_config.toml"
         config_file.write_text(config_content)

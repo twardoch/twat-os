@@ -93,7 +93,7 @@ class TestConfigLoading:
         for section, values in custom_config.items():
             config_content += f"[{section}]\n"
             for key, value in values.items():
-                config_content += f'{key} = "{value}"\n'
+                config_content += f"{key} = '{value}'\n"  # literal: keeps backslashes
             config_content += "\n"
 
         config_file.write_text(config_content)
@@ -115,8 +115,8 @@ class TestConfigLoading:
         # Only override cache configuration
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/partial_cache"
-package_dir = "{temp_dir}/partial_cache/{{package_name}}"
+base_dir = '{temp_dir}/partial_cache'
+package_dir = '{temp_dir}/partial_cache/{{package_name}}'
 """
         config_file = temp_dir / "partial.toml"
         config_file.write_text(config_content)
@@ -142,8 +142,8 @@ package_dir = "{temp_dir}/partial_cache/{{package_name}}"
         # Config has only [config]; [cache] and others are absent.
         config_content = f"""
 [config]
-base_dir = "{temp_dir}/custom_config"
-package_dir = "{temp_dir}/custom_config/{{package_name}}"
+base_dir = '{temp_dir}/custom_config'
+package_dir = '{temp_dir}/custom_config/{{package_name}}'
 """
         config_file = temp_dir / "missing_section.toml"
         config_file.write_text(config_content)
@@ -158,7 +158,7 @@ package_dir = "{temp_dir}/custom_config/{{package_name}}"
         """A [cache] section without base_dir falls back to the platformdirs default."""
         config_content = f"""
 [cache]
-package_dir = "{temp_dir}/cache/{{package_name}}"
+package_dir = '{temp_dir}/cache/{{package_name}}'
 """
         config_file = temp_dir / "missing_key.toml"
         config_file.write_text(config_content)
@@ -173,14 +173,14 @@ package_dir = "{temp_dir}/cache/{{package_name}}"
 # This is a test configuration file
 [cache]
 # Base directory for cache
-base_dir = "{temp_dir}/commented_cache"
+base_dir = '{temp_dir}/commented_cache'
 # Package-specific cache directory
-package_dir = "{temp_dir}/commented_cache/{{package_name}}"
+package_dir = '{temp_dir}/commented_cache/{{package_name}}'
 
 [config]
 # Configuration directory
-base_dir = "{temp_dir}/commented_config"
-package_dir = "{temp_dir}/commented_config/{{package_name}}"
+base_dir = '{temp_dir}/commented_config'
+package_dir = '{temp_dir}/commented_config/{{package_name}}'
 """
         config_file = temp_dir / "commented.toml"
         config_file.write_text(config_content)
@@ -196,8 +196,8 @@ package_dir = "{temp_dir}/commented_config/{{package_name}}"
         unicode_dir = temp_dir / "测试目录"
         config_content = f"""
 [cache]
-base_dir = "{unicode_dir}/缓存"
-package_dir = "{unicode_dir}/缓存/{{package_name}}"
+base_dir = '{unicode_dir}/缓存'
+package_dir = '{unicode_dir}/缓存/{{package_name}}'
 """
         config_file = temp_dir / "unicode.toml"
         config_file.write_text(config_content, encoding="utf-8")
@@ -213,8 +213,8 @@ package_dir = "{unicode_dir}/缓存/{{package_name}}"
         space_dir = temp_dir / "path with spaces"
         config_content = f"""
 [cache]
-base_dir = "{space_dir}/cache dir"
-package_dir = "{space_dir}/cache dir/{{package_name}}"
+base_dir = '{space_dir}/cache dir'
+package_dir = '{space_dir}/cache dir/{{package_name}}'
 """
         config_file = temp_dir / "spaces.toml"
         config_file.write_text(config_content)

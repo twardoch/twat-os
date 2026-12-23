@@ -18,29 +18,29 @@ class TestPathIntegration:
         # Create a custom config
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/app_cache"
-package_dir = "{temp_dir}/app_cache/{{package_name}}"
+base_dir = '{temp_dir}/app_cache'
+package_dir = '{temp_dir}/app_cache/{{package_name}}'
 
 [config]
-base_dir = "{temp_dir}/app_config"
-package_dir = "{temp_dir}/app_config/{{package_name}}"
+base_dir = '{temp_dir}/app_config'
+package_dir = '{temp_dir}/app_config/{{package_name}}'
 
 [data]
-base_dir = "{temp_dir}/app_data"
-package_dir = "{temp_dir}/app_data/{{package_name}}"
+base_dir = '{temp_dir}/app_data'
+package_dir = '{temp_dir}/app_data/{{package_name}}'
 
 [temp]
-base_dir = "{temp_dir}/app_temp"
-package_dir = "{temp_dir}/app_temp/{{package_name}}"
+base_dir = '{temp_dir}/app_temp'
+package_dir = '{temp_dir}/app_temp/{{package_name}}'
 
 [genai]
-lora_dir = "{temp_dir}/app_genai/loras"
-model_dir = "{temp_dir}/app_genai/models"
-output_dir = "{temp_dir}/app_genai/output"
+lora_dir = '{temp_dir}/app_genai/loras'
+model_dir = '{temp_dir}/app_genai/models'
+output_dir = '{temp_dir}/app_genai/output'
 
 [logs]
-base_dir = "{temp_dir}/app_logs"
-package_dir = "{temp_dir}/app_logs/{{package_name}}"
+base_dir = '{temp_dir}/app_logs'
+package_dir = '{temp_dir}/app_logs/{{package_name}}'
 """
         config_file = temp_dir / "app_config.toml"
         config_file.write_text(config_content)
@@ -74,12 +74,12 @@ package_dir = "{temp_dir}/app_logs/{{package_name}}"
         """Test actual file operations in managed paths."""
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/file_ops_cache"
-package_dir = "{temp_dir}/file_ops_cache/{{package_name}}"
+base_dir = '{temp_dir}/file_ops_cache'
+package_dir = '{temp_dir}/file_ops_cache/{{package_name}}'
 
 [data]
-base_dir = "{temp_dir}/file_ops_data"
-package_dir = "{temp_dir}/file_ops_data/{{package_name}}"
+base_dir = '{temp_dir}/file_ops_data'
+package_dir = '{temp_dir}/file_ops_data/{{package_name}}'
 """
         config_file = temp_dir / "file_ops_config.toml"
         config_file.write_text(config_content)
@@ -109,12 +109,12 @@ package_dir = "{temp_dir}/file_ops_data/{{package_name}}"
         """Test that multiple packages have isolated paths."""
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/multi_cache"
-package_dir = "{temp_dir}/multi_cache/{{package_name}}"
+base_dir = '{temp_dir}/multi_cache'
+package_dir = '{temp_dir}/multi_cache/{{package_name}}'
 
 [data]
-base_dir = "{temp_dir}/multi_data"
-package_dir = "{temp_dir}/multi_data/{{package_name}}"
+base_dir = '{temp_dir}/multi_data'
+package_dir = '{temp_dir}/multi_data/{{package_name}}'
 """
         config_file = temp_dir / "multi_config.toml"
         config_file.write_text(config_content)
@@ -168,12 +168,12 @@ package_dir = "{temp_dir}/multi_data/{{package_name}}"
         """Test GenAI paths functionality."""
         config_content = f"""
 [data]
-base_dir = "{temp_dir}/genai_data"
+base_dir = '{temp_dir}/genai_data'
 
 [genai]
-lora_dir = "{temp_dir}/genai_loras"
-model_dir = "{temp_dir}/genai_models"
-output_dir = "{temp_dir}/genai_output"
+lora_dir = '{temp_dir}/genai_loras'
+model_dir = '{temp_dir}/genai_models'
+output_dir = '{temp_dir}/genai_output'
 """
         config_file = temp_dir / "genai_config.toml"
         config_file.write_text(config_content)
@@ -231,8 +231,8 @@ package_dir = "${USER_HOME}/.config/${APP_NAME}/{package_name}"
         """Test get_path method integration."""
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/get_path_cache"
-package_dir = "{temp_dir}/get_path_cache/{{package_name}}"
+base_dir = '{temp_dir}/get_path_cache'
+package_dir = '{temp_dir}/get_path_cache/{{package_name}}'
 """
         config_file = temp_dir / "get_path_config.toml"
         config_file.write_text(config_content)
@@ -261,8 +261,8 @@ package_dir = "{temp_dir}/get_path_cache/{{package_name}}"
         """Test integration with directory creation disabled."""
         config_content = f"""
 [cache]
-base_dir = "{temp_dir}/no_create_cache"
-package_dir = "{temp_dir}/no_create_cache/{{package_name}}"
+base_dir = '{temp_dir}/no_create_cache'
+package_dir = '{temp_dir}/no_create_cache/{{package_name}}'
 """
         config_file = temp_dir / "no_create_config.toml"
         config_file.write_text(config_content)
