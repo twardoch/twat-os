@@ -254,7 +254,7 @@ All commands below are run from within the Hatch-activated shell (i.e., after ru
 
   ```bash
   hatch run test
-  # or specifically: hatch run default.test
+  # or specifically: hatch run default:test
   ```
 
   This executes the test suite using `pytest`.
@@ -263,7 +263,7 @@ All commands below are run from within the Hatch-activated shell (i.e., after ru
 
   ```bash
   hatch run test-cov
-  # or specifically: hatch run default.test-cov
+  # or specifically: hatch run default:test-cov
   ```
 
   This runs tests and generates a coverage report to the terminal.
@@ -273,7 +273,7 @@ All commands below are run from within the Hatch-activated shell (i.e., after ru
 
   ```bash
   hatch run type-check
-  # or specifically: hatch run default.type-check
+  # or specifically: hatch run default:type-check
   # For more specific Mypy commands, see the 'lint' environment:
   # hatch run lint:typing
   ```
@@ -284,14 +284,14 @@ All commands below are run from within the Hatch-activated shell (i.e., after ru
   - To check for linting issues and formatting:
     ```bash
     hatch run lint
-    # or specifically: hatch run default.lint
+    # or specifically: hatch run default:lint
     # To check style only (without Mypy):
     # hatch run lint:style
     ```
   - To automatically fix linting issues and format code:
     ```bash
     hatch run fix
-    # or specifically: hatch run default.fix
+    # or specifically: hatch run default:fix
     # For formatting only (without fixing lint issues that aren't auto-fixable by format):
     # hatch run lint:fmt
     ```
